@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRANSLATOR UNIVERSE (TU)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Rubik+Wet+Paint&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Syne"', '"Bricolage Grotesque"', 'sans-serif'],
+            graffiti: ['"Rubik Wet Paint"', '"Syne"', 'cursive'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            babyBlue: '#E3F2FD',
+            babyBlueDeep: '#CBE8FA',
+            mintLight: '#E2F7EC',
+            mintDeep: '#C8F0DC',
+            tuRed: '#E84855',
+            tuRedHover: '#D13643',
+            tuViolet: '#7B2CBF',
+            tuVioletBright: '#8A2BE2',
+            matteBlack: '#16181D',
+          },
+          boxShadow: {
+            soft: '0 12px 32px -8px rgba(22, 24, 29, 0.08), 0 4px 12px -4px rgba(123, 44, 191, 0.07)',
+            cardHover: '0 20px 40px -10px rgba(123, 44, 191, 0.16), 0 8px 18px -6px rgba(232, 72, 85, 0.14)',
+            violetGlow: '0 8px 24px -4px rgba(123, 44, 191, 0.35)',
+            redGlow: '0 8px 24px -4px rgba(232, 72, 85, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(135deg, #E3F2FD 0%, #DCF2F4 48%, #E2F7EC 100%);
+      color: #16181D;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(123, 44, 191, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 24, 29, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .exp-headline {
+      font-family: 'Syne', 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+    }
+    .graffiti-accent {
+      font-family: 'Rubik Wet Paint', 'Syne', cursive;
+      letter-spacing: 0.01em;
+    }
+    .tu-highlight {
+      color: #E84855;
+      text-shadow: 0 2px 12px rgba(232, 72, 85, 0.22);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+    @keyframes triggerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232, 72, 85, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(232, 72, 85, 0); }
+    }
+    .trigger-pulse { animation: triggerPulse 2.2s infinite; }
+    @keyframes boneWave {
+      0% { opacity: 0.85; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.25); }
+    }
+    .bone-wave {
+      transform-origin: center;
+      animation: boneWave 2.4s infinite ease-out;
+    }
+  </style>
+</head>
+<body class="tech-grid-bg selection:bg-tuViolet selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- NAVBAR COM LOGO NO CANTO SUPERIOR ESQUERDO -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-2.5 group shrink-0">
+        <img
+          src="/static/logo-tu.png"
+          alt="Logo TRANSLATOR UNIVERSE"
+          onerror="this.style.display='none'; document.getElementById('navFallbackStar').classList.remove('hidden');"
+          class="w-9 h-9 rounded-xl object-contain bg-white/90 p-0.5 border border-tuViolet/20 shrink-0"
+        />
+        <svg id="navFallbackStar" class="hidden w-7 h-7 text-tuViolet shrink-0" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L19.4 12.6L30 16L19.4 19.4L16 30L12.6 19.4L2 16L12.6 12.6L16 2Z" fill="currentColor" />
+          <circle cx="16" cy="16" r="2.6" fill="#E84855" />
+        </svg>
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-matteBlack">
+          <span class="tu-highlight">T</span>RANSLATOR <span class="tu-highlight">U</span>NIVERSE
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-matteBlack/80">
+        <a href="#dicionario" class="hover:text-tuViolet transition-colors">Dicionário Conceitual</a>
+        <a href="#anatomia" class="hover:text-tuViolet transition-colors">Anatomia TWS</a>
+        <a href="#comparativo" class="hover:text-tuViolet transition-colors">Standard vs PRO</a>
+        <a href="#lua-privacidade" class="hover:text-tuViolet transition-colors">Lua &amp; Privacidade</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="globalClarityBtn"
+          type="button"
+          onclick="toggleGlobalClarity()"
+          class="px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all flex items-center gap-1.5 cursor-pointer bg-white/85 text-matteBlack border-matteBlack/15 hover:border-tuViolet"
+        >
+          <span id="clarityDot" class="w-2 h-2 rounded-full bg-matteBlack/35"></span>
+          <span>MODO CLAREZA</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openDeviceModal()"
+          class="px-3.5 py-2 rounded-full text-xs font-mono font-bold text-white bg-gradient-to-r from-tuViolet to-tuRed shadow-violetGlow hover:opacity-95 active:scale-95 transition-all cursor-pointer shrink-0"
+        >
+          CONECTAR • TU
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2 rounded-xl bg-white/85 border border-matteBlack/10 text-matteBlack hover:bg-white cursor-pointer"
+          aria-label="Abrir menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden px-4 pb-4 pt-2 border-t border-matteBlack/10 bg-white/95">
+      <div class="flex flex-col gap-2 text-sm font-semibold">
+        <a href="#dicionario" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-babyBlue">Dicionário Conceitual</a>
+        <a href="#anatomia" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-babyBlue">Anatomia TWS</a>
+        <a href="#comparativo" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-babyBlue">Standard vs PRO</a>
+        <a href="#lua-privacidade" onclick="closeMobileMenu()" class="py-2 px-3 rounded-xl hover:bg-babyBlue">Lua &amp; Privacidade</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO COM LOGO EM DESTAQUE -->
+  <section id="topo" class="relative pt-10 pb-14 lg:pt-14 lg:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex items-center gap-3">
+            <img
+              src="/static/logo-tu.png"
+              alt="Emblema TRANSLATOR UNIVERSE"
+              onerror="this.style.display='none';"
+              class="w-14 h-14 rounded-2xl object-contain bg-white/90 p-1 border border-tuViolet/25 shadow-soft shrink-0"
+            />
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-tuViolet/20 shadow-soft text-xs font-mono font-medium text-matteBlack/85">
+              <span class="w-2 h-2 rounded-full bg-tuRed"></span>
+              <span>DESENVOLVIDO EM LUA • PUC-RIO 1993</span>
+              <span class="text-matteBlack/30">|</span>
+              <span class="text-tuViolet font-semibold">ESPIONAGEM ZERO</span>
+            </div>
+          </div>
+
+          <h1 class="exp-headline text-4xl sm:text-6xl xl:text-7xl font-extrabold text-matteBlack">
+            A tradução que entende o
+            <span class="graffiti-accent tu-highlight inline-block mt-1">TU.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-matteBlack/80 max-w-2xl leading-relaxed">
+            Da <span class="font-semibold text-matteBlack">“saudade”</span> aos regionalismos vivos.
+            Um ecossistema brasileiro de fones <strong class="text-matteBlack">TWS de condução óssea</strong> com canal auditivo livre,
+            <strong class="text-tuViolet">Dicionário Conceitual</strong> com IA em Python, gatilho de 2 minutos, modo de clareza acessível e
+            lógica embarcada em <strong class="text-tuRed">Lua</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#anatomia" class="px-5 py-3 rounded-2xl font-mono text-xs sm:text-sm font-bold text-white bg-tuViolet shadow-violetGlow hover:bg-tuVioletBright active:scale-95 transition-all">
+              CONHECER O HARDWARE
+            </a>
+            <a href="#dicionario" class="px-5 py-3 rounded-2xl font-mono text-xs sm:text-sm font-bold text-matteBlack bg-white/90 border border-matteBlack/15 hover:border-tuRed hover:text-tuRed active:scale-95 transition-all">
+              TESTAR DICIONÁRIO
+            </a>
+            <button type="button" onclick="quickJumpAndTrigger()" class="px-5 py-3 rounded-2xl font-mono text-xs sm:text-sm font-bold text-white bg-tuRed shadow-redGlow hover:bg-tuRedHover active:scale-95 transition-all cursor-pointer">
+              GATILHO 2 MINUTOS
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-2 max-w-xl">
+            <button type="button" onclick="scrollToSection('dicionario')" class="glass-panel rounded-2xl p-3 text-left hover:shadow-cardHover transition-all cursor-pointer">
+              <div class="font-mono text-lg sm:text-xl font-bold text-tuRed">-30s / +90s</div>
+              <div class="text-xs text-matteBlack/70 leading-tight mt-0.5">Buffer circular de 2 min no gatilho</div>
+            </button>
+            <button type="button" onclick="scrollToSection('anatomia')" class="glass-panel rounded-2xl p-3 text-left hover:shadow-cardHover transition-all cursor-pointer">
+              <div class="font-mono text-lg sm:text-xl font-bold text-tuViolet">100% LIVRE</div>
+              <div class="text-xs text-matteBlack/70 leading-tight mt-0.5">Canal auditivo com condução óssea</div>
+            </button>
+            <button type="button" onclick="scrollToSection('lua-privacidade')" class="glass-panel rounded-2xl p-3 text-left hover:shadow-cardHover transition-all cursor-pointer">
+              <div class="font-mono text-lg sm:text-xl font-bold text-matteBlack">LUA + DSP</div>
+              <div class="text-xs text-matteBlack/70 leading-tight mt-0.5">Leve, local e sem envio contínuo</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-soft border border-white relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-babyBlue text-matteBlack">
+                TWS SEPARADO • PRETO FOSCO
+              </span>
+              <span id="heroBudModeBadge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-tuViolet/10 text-tuViolet">
+                MODO: STANDARD
+              </span>
+            </div>
+
+            <div class="relative bg-gradient-to-br from-babyBlue/70 via-white/75 to-mintLight/80 rounded-2xl p-3 border border-white">
+              <svg viewBox="0 0 420 265" class="w-full h-auto select-none" role="img" aria-label="Fones TWS de condução óssea Translator Universe">
+                <defs>
+                  <pattern id="miniGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(123,44,191,0.08)" stroke-width="0.8" />
+                  </pattern>
+                </defs>
+                <rect width="420" height="265" rx="14" fill="url(#miniGrid)" />
+                <circle cx="96" cy="105" r="22" stroke="#E84855" stroke-width="1.8" fill="none" class="bone-wave" />
+                <circle cx="96" cy="105" r="32" stroke="#7B2CBF" stroke-width="1.4" fill="none" class="bone-wave" style="animation-delay: 0.7s;" />
+                <g class="cursor-pointer transition-transform duration-200 hover:scale-[1.02]" onclick="selectAnatomyPart('transducer'); scrollToSection('anatomia')">
+                  <path d="M 100 90 C 100 38, 174 40, 174 110 C 174 156, 152 188, 128 196 C 115 200, 106 190, 108 178 C 110 166, 123 163, 132 148 C 145 126, 141 78, 115 78" fill="#16181D" stroke="#2E323D" stroke-width="2" />
+                  <path d="M 114 58 C 136 54, 160 69, 167 96" stroke="#E84855" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                  <ellipse cx="96" cy="105" rx="20" ry="25" fill="#16181D" stroke="#E84855" stroke-width="2" />
+                  <ellipse cx="96" cy="105" rx="13" ry="16" fill="#222631" />
+                  <path d="M 96 96 L 98.3 102.7 L 105 105 L 98.3 107.3 L 96 114 L 93.7 107.3 L 87 105 L 93.7 102.7 Z" fill="#E84855" />
+                </g>
+                <g class="cursor-pointer" onclick="selectAnatomyPart('case'); scrollToSection('anatomia')">
+                  <rect x="176" y="132" width="68" height="48" rx="14" fill="#16181D" stroke="#7B2CBF" stroke-width="2" />
+                  <line x1="176" y1="152" x2="244" y2="152" stroke="#E84855" stroke-width="1.8" />
+                  <circle cx="210" cy="166" r="3.5" fill="#E2F7EC" />
+                </g>
+                <g class="cursor-pointer transition-transform duration-200 hover:scale-[1.02]" onclick="quickJumpAndTrigger()">
+                  <path d="M 284 90 C 284 38, 358 40, 358 110 C 358 156, 336 188, 312 196 C 299 200, 290 190, 292 178 C 294 166, 307 163, 316 148 C 329 126, 325 78, 299 78" fill="#16181D" stroke="#2E323D" stroke-width="2" />
+                  <path d="M 298 58 C 320 54, 344 69, 351 96" stroke="#8A2BE2" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                  <ellipse cx="280" cy="105" rx="20" ry="25" fill="#16181D" stroke="#8A2BE2" stroke-width="2" />
+                  <ellipse cx="280" cy="105" rx="13" ry="16" fill="#222631" />
+                  <path d="M 280 96 L 282.3 102.7 L 289 105 L 282.3 107.3 L 280 114 L 277.7 107.3 L 271 105 L 277.7 102.7 Z" fill="#8A2BE2" />
+                  <rect x="302" y="168" width="22" height="9" rx="4.5" fill="#E84855" />
+                </g>
+                <g class="cursor-pointer" onclick="selectAnatomyPart('transducer'); scrollToSection('anatomia')">
+                  <rect x="18" y="212" width="142" height="30" rx="10" fill="#FFFFFF" stroke="#E84855" stroke-width="1.2" />
+                  <text x="89" y="231" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#16181D">TRANSDUTOR ÓSSEO</text>
+                </g>
+                <g class="cursor-pointer" onclick="quickJumpAndTrigger()">
+                  <rect x="234" y="212" width="168" height="30" rx="10" fill="#7B2CBF" />
+                  <text x="318" y="231" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#FFFFFF">GATILHO 2 MIN (-30/+90s)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DICIONÁRIO CONCEITUAL + GATILHO DE 2 MINUTOS + IA PYTHON -->
+  <section id="dicionario" class="py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex items-start gap-3">
+          <img src="/static/logo-tu.png" alt="" onerror="this.style.display='none';" class="w-10 h-10 rounded-xl object-contain bg-white/85 p-0.5 border border-tuViolet/20 mt-1 shrink-0" />
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-tuRed/15 text-tuRed">
+              IA em Python + dicionario.json
+            </span>
+            <h2 class="exp-headline text-3xl sm:text-5xl font-extrabold text-matteBlack mt-2">
+              Modo Dicionário <span class="tu-highlight">Conceitual</span>
+            </h2>
+            <p class="text-matteBlack/75 mt-2 max-w-2xl">
+              Acione o <strong class="text-matteBlack">Gatilho de 2 Minutos</strong> (-30s retroativos + 90s seguintes) ou adicione novas palavras via <strong>IA em Python</strong> salvando separado em <code class="font-mono text-xs bg-white/80 px-1.5 py-0.5 rounded">dicionario.json</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 self-start md:self-auto">
+          <button type="button" onclick="filterByFavorites()" id="favFilterBtn" class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/85 border border-matteBlack/15 text-matteBlack hover:border-tuViolet transition-all cursor-pointer">
+            ★ SALVOS (<span id="savedCount">1</span>)
+          </button>
+          <button type="button" onclick="resetDictionaryFilters()" class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/85 border border-matteBlack/15 text-matteBlack/75 hover:text-matteBlack transition-all cursor-pointer">
+            LIMPAR FILTROS
+          </button>
+        </div>
+      </div>
+
+      <!-- SIMULADOR DO GATILHO 2 MINUTOS -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-7 shadow-soft border border-white mb-8">
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-tuViolet">SIMULADOR DE ESCUTA &amp; BUFFER</span>
+              <span id="bufferStatusLabel" class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-mintDeep text-matteBlack font-semibold">
+                AGUARDANDO GATILHO
+              </span>
+            </div>
+
+            <button
+              id="trigger2MinBtn"
+              type="button"
+              onclick="activateTwoMinuteTrigger()"
+              class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-tuRed to-tuViolet text-white font-mono font-bold text-sm shadow-redGlow trigger-pulse hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-between gap-3"
+            >
+              <span class="text-left">
+                <span class="block text-xs opacity-90">PRESSIONAR NO FONE TWS</span>
+                <span>GATILHO 2 MIN (-30s / +90s)</span>
+              </span>
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-base shrink-0">⚡</span>
+            </button>
+
+            <div class="bg-white/85 rounded-2xl p-3.5 border border-matteBlack/10">
+              <div class="flex justify-between font-mono text-[11px] text-matteBlack/70 mb-1.5">
+                <span>-30s (Passado)</span>
+                <span class="font-bold text-tuRed">● GATILHO (0s)</span>
+                <span>+90s (Contexto)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-babyBlue overflow-hidden flex">
+                <div id="pastBufferBar" class="h-full bg-tuRed/80 transition-all duration-500" style="width: 25%;"></div>
+                <div id="futureBufferBar" class="h-full bg-tuViolet/75 transition-all duration-500" style="width: 0%;"></div>
+              </div>
+              <div class="flex items-center justify-between mt-2 text-xs text-matteBlack/70">
+                <span id="liveSceneIndicator" class="font-medium text-matteBlack">Cena: Reencontro após viagem</span>
+                <button type="button" onclick="cycleLiveScene()" class="font-mono text-[11px] font-bold text-tuViolet hover:underline cursor-pointer">
+                  TROCAR CENA ↻
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white/90 rounded-2xl p-4 sm:p-5 border border-white flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs font-bold text-matteBlack/60">TRANSCRIÇÃO EFÊMERA DO BUFFER</span>
+                <span class="font-mono text-[11px] text-matteBlack/60">Descarte automático após análise local</span>
+              </div>
+
+              <div id="liveTranscriptBox" class="p-3.5 rounded-xl bg-babyBlue/55 border border-tuViolet/15 text-sm sm:text-base text-matteBlack leading-relaxed">
+                “Quando olhei as fotos antigas, bateu aquela <span class="px-2 py-0.5 rounded-lg bg-tuRed text-white font-bold mx-0.5">saudade</span> que não cabe numa palavra só.”
+              </div>
+            </div>
+
+            <div id="quickSceneChips" class="flex flex-wrap items-center gap-1.5"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-matteBlack/10">
+              <div class="text-xs sm:text-sm">
+                <span class="text-matteBlack/65">Expressão destacada:</span>
+                <strong id="activeDetectedWord" class="text-tuViolet font-mono ml-1">SAUDADE</strong>
+                <span id="activeDetectedSummary" class="text-matteBlack/80 ml-1.5">— mistura de afeto, memória e falta de alguém ou de um momento vivido.</span>
+              </div>
+              <button type="button" onclick="openSelectedConceptModal()" class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-matteBlack text-white hover:bg-tuViolet transition-colors cursor-pointer shrink-0">
+                ABRIR CARTÃO →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADICIONAR PALAVRAS VIA IA PYTHON -->
+      <form id="instantTestForm" onsubmit="testInstantExpression(event)" class="glass-panel rounded-2xl p-4 mb-6 border border-white grid sm:grid-cols-12 gap-3">
+        <input
+          id="instantTermInput"
+          type="text"
+          placeholder="Adicionar palavra ou gíria (ex.: arretado, resenha, massa)..."
+          class="sm:col-span-5 px-4 py-2.5 rounded-xl bg-white text-sm text-matteBlack border border-matteBlack/15 focus:outline-none focus:border-tuViolet"
+          required
+        />
+        <input
+          id="instantRegionInput"
+          type="text"
+          placeholder="Região (ex.: Bahia, SP, Sul)"
+          class="sm:col-span-3 px-4 py-2.5 rounded-xl bg-white text-sm text-matteBlack border border-matteBlack/15 focus:outline-none focus:border-tuViolet"
+        />
+        <select
+          id="instantCategorySelect"
+          class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-white text-xs font-mono font-bold text-matteBlack border border-matteBlack/15 focus:outline-none focus:border-tuViolet"
+        >
+          <option value="giria">GÍRIA</option>
+          <option value="regionalismo">REGIONALISMO</option>
+          <option value="intraduzivel">INTRADUZÍVEL</option>
+          <option value="acessibilidade">CLAREZA</option>
+        </select>
+        <button
+          id="addWordSubmitBtn"
+          type="submit"
+          class="sm:col-span-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold text-white bg-tuRed hover:bg-tuRedHover transition-colors cursor-pointer"
+        >
+          GERAR COM IA
+        </button>
+      </form>
+
+      <!-- BUSCA E FILTROS -->
+      <div class="flex flex-col md:flex-row gap-3 mb-6">
+        <input
+          id="dictionarySearch"
+          type="text"
+          oninput="renderDictionaryCards()"
+          placeholder="Buscar expressão, região ou significado..."
+          class="flex-1 px-4 py-3 rounded-2xl bg-white/90 border border-matteBlack/15 text-sm text-matteBlack placeholder:text-matteBlack/45 focus:outline-none focus:border-tuViolet"
+        />
+
+        <div id="categoryFilterGroup" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="all" onclick="setCategoryFilter('all')" class="cat-btn px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer">TODOS</button>
+          <button type="button" data-cat="regionalismo" onclick="setCategoryFilter('regionalismo')" class="cat-btn px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer">REGIONALISMOS</button>
+          <button type="button" data-cat="giria" onclick="setCategoryFilter('giria')" class="cat-btn px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer">GÍRIAS URBANAS</button>
+          <button type="button" data-cat="intraduzivel" onclick="setCategoryFilter('intraduzivel')" class="cat-btn px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer">INTRADUZÍVEIS</button>
+          <button type="button" data-cat="acessibilidade" onclick="setCategoryFilter('acessibilidade')" class="cat-btn px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer">CLAREZA &amp; ACESSIBILIDADE</button>
+        </div>
+      </div>
+
+      <div id="dictionaryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ANATOMIA INTERATIVA DO HARDWARE -->
+  <section id="anatomia" class="py-14 lg:py-20 bg-white/35 border-y border-white/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex items-start gap-3">
+          <img src="/static/logo-tu.png" alt="" onerror="this.style.display='none';" class="w-10 h-10 rounded-xl object-contain bg-white/85 p-0.5 border border-tuViolet/20 mt-1 shrink-0" />
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-tuViolet/15 text-tuViolet">
+              Hardware TWS Separado • Condução Óssea
+            </span>
+            <h2 class="exp-headline text-3xl sm:text-5xl font-extrabold text-matteBlack mt-2">
+              Anatomia do <span class="tu-highlight">TU</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="inline-flex p-1 rounded-2xl bg-white/90 border border-matteBlack/10 self-start md:self-auto">
+          <button id="anatStandardBtn" type="button" onclick="setAnatomyModel('standard')" class="px-4 py-2 rounded-xl font-mono text-xs font-bold bg-matteBlack text-white transition-all cursor-pointer">
+            MODELO STANDARD
+          </button>
+          <button id="anatProBtn" type="button" onclick="setAnatomyModel('pro')" class="px-4 py-2 rounded-xl font-mono text-xs font-bold text-matteBlack hover:text-tuViolet transition-all cursor-pointer">
+            MODELO PRO
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-4 border border-white">
+          <div class="relative bg-gradient-to-br from-babyBlue/70 to-mintLight/70 rounded-2xl p-3">
+            <svg viewBox="0 0 380 250" class="w-full h-auto select-none">
+              <path d="M 100 95 C 100 45, 168 47, 168 112 C 168 154, 148 184, 126 192 C 114 196, 106 187, 108 176 C 110 165, 122 162, 130 148 C 142 128, 138 84, 114 84" fill="#16181D" stroke="#7B2CBF" stroke-width="2" />
+              <ellipse cx="96" cy="108" rx="18" ry="23" fill="#16181D" stroke="#E84855" stroke-width="2" />
+              <rect x="230" y="132" width="110" height="72" rx="18" fill="#16181D" stroke="#7B2CBF" stroke-width="2" />
+              <line x1="230" y1="160" x2="340" y2="160" stroke="#E84855" stroke-width="1.8" />
+            </svg>
+
+            <button type="button" onclick="selectAnatomyPart('transducer')" data-spot="transducer" class="spot-btn absolute top-[38%] left-[22%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-tuViolet text-white border-2 border-white shadow cursor-pointer">1</button>
+            <button type="button" onclick="selectAnatomyPart('mic')" data-spot="mic" class="spot-btn absolute top-[48%] left-[32%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-matteBlack text-white border-2 border-white shadow cursor-pointer">2</button>
+            <button type="button" onclick="selectAnatomyPart('noisegate')" data-spot="noisegate" class="spot-btn absolute top-[28%] left-[31%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-matteBlack text-white border-2 border-white shadow cursor-pointer">3</button>
+            <button type="button" onclick="selectAnatomyPart('trigger')" data-spot="trigger" class="spot-btn absolute top-[72%] left-[29%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-matteBlack text-white border-2 border-white shadow cursor-pointer">4</button>
+            <button type="button" onclick="selectAnatomyPart('subvocal')" data-spot="subvocal" class="spot-btn absolute top-[55%] left-[16%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-matteBlack text-white border-2 border-white shadow cursor-pointer">5</button>
+            <button type="button" onclick="selectAnatomyPart('stem')" data-spot="stem" class="spot-btn absolute top-[14%] left-[38%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-matteBlack text-white border-2 border-white shadow cursor-pointer">6</button>
+            <button type="button" onclick="selectAnatomyPart('dsp-lua')" data-spot="dsp-lua" class="spot-btn absolute top-[38%] left-[44%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-matteBlack text-white border-2 border-white shadow cursor-pointer">7</button>
+            <button type="button" onclick="selectAnatomyPart('case')" data-spot="case" class="spot-btn absolute top-[62%] left-[72%] w-7 h-7 rounded-full font-mono text-xs font-bold bg-matteBlack text-white border-2 border-white shadow cursor-pointer">8</button>
+          </div>
+
+          <div id="anatomyButtonsList" class="mt-3 grid grid-cols-2 gap-1.5"></div>
+        </div>
+
+        <div id="anatomyDetailCard" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 shadow-soft border border-white"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARATIVO STANDARD VS PRO -->
+  <section id="comparativo" class="py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="inline-flex items-center justify-center gap-2 mb-2">
+          <img src="/static/logo-tu.png" alt="" onerror="this.style.display='none';" class="w-8 h-8 rounded-lg object-contain bg-white/85 p-0.5 border border-tuViolet/20" />
+          <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-tuRed/15 text-tuRed">
+            Arquitetura de Linha
+          </span>
+        </div>
+        <h2 class="exp-headline text-3xl sm:text-5xl font-extrabold text-matteBlack">
+          Standard <span class="graffiti-accent text-tuViolet mx-1">vs</span> <span class="tu-highlight">PRO</span>
+        </h2>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-soft border border-white mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-bold text-tuViolet">SIMULADOR DE CENÁRIO E MODO DE VISUALIZAÇÃO</span>
+            <p id="envSimulationText" class="text-sm text-matteBlack/85 mt-1">
+              <strong>Dia a dia urbano:</strong> O Standard entrega leveza e discrição no cotidiano; o PRO soma Dual-Driver e Quad-Mic para maior precisão.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-env="cotidiano" onclick="setEnvironmentScenario('cotidiano')" class="env-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer">DIA A DIA</button>
+            <button type="button" data-env="metro" onclick="setEnvironmentScenario('metro')" class="env-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer">AMBIENTE RUIDOSO</button>
+            <button type="button" data-env="sussurro" onclick="setEnvironmentScenario('sussurro')" class="env-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer">SUSSURRO / BAIXA VOZ</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-matteBlack/10">
+          <button type="button" id="viewBothBtn" onclick="setCompareView('both')" class="cmp-view-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-matteBlack text-white cursor-pointer">LADO A LADO</button>
+          <button type="button" id="viewStdBtn" onclick="setCompareView('standard')" class="cmp-view-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 cursor-pointer">FOCO STANDARD</button>
+          <button type="button" id="viewProBtn" onclick="setCompareView('pro')" class="cmp-view-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 cursor-pointer">FOCO PRO</button>
+        </div>
+      </div>
+
+      <div id="compareCardsGrid" class="grid lg:grid-cols-2 gap-6">
+        <div id="cardStandard" class="glass-panel rounded-3xl p-6 sm:p-7 border border-white flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="font-mono text-xs font-bold text-matteBlack/60">COTIDIANO ESSENCIAL E DISCRETO</span>
+                <h3 class="font-display text-2xl font-extrabold text-matteBlack">
+                  <span class="tu-highlight">T</span>RANSLATOR <span class="tu-highlight">U</span>NIVERSE <span class="text-tuViolet">STANDARD</span>
+                </h3>
+              </div>
+              <span id="stdScoreBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-babyBlue text-matteBlack">91% CLAREZA</span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-matteBlack/85">
+              <li>• <strong>Condução óssea:</strong> canal auditivo livre no dia a dia.</li>
+              <li>• <strong>Microfone direcional de proximidade:</strong> foco na conversa à frente.</li>
+              <li>• <strong>Noise gate básico + Gatilho 2 min:</strong> privacidade por buffer efêmero.</li>
+              <li>• <strong>Camada local em Lua:</strong> leve, discreto e responsivo.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-matteBlack/10 flex items-center justify-between text-xs font-mono">
+            <span id="stdFitBadge" class="text-tuViolet font-bold">INDICADO PARA DIA A DIA</span>
+            <button type="button" onclick="setAnatomyModel('standard'); scrollToSection('anatomia')" class="font-bold text-tuViolet hover:underline cursor-pointer">VER HARDWARE</button>
+          </div>
+        </div>
+
+        <div id="cardPro" class="glass-panel rounded-3xl p-6 sm:p-7 border-2 border-tuRed/50 shadow-soft flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="font-mono text-xs font-bold text-tuRed">SENSORIAMENTO E ALTA EXIGÊNCIA</span>
+                <h3 class="font-display text-2xl font-extrabold text-matteBlack">
+                  <span class="tu-highlight">T</span>RANSLATOR <span class="tu-highlight">U</span>NIVERSE <span class="graffiti-accent text-tuRed">PRO</span>
+                </h3>
+              </div>
+              <span id="proScoreBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-tuRed text-white">99% CLAREZA</span>
+            </div>
+
+            <div id="subvocalHighlightBox" class="mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-tuRed/10 via-white to-tuViolet/10 border border-tuRed/25 flex items-center gap-3 transition-all">
+              <div class="flex items-end gap-1 h-7 shrink-0" aria-hidden="true">
+                <span class="w-1.5 h-3 rounded-full bg-tuRed animate-bounce"></span>
+                <span class="w-1.5 h-6 rounded-full bg-tuViolet animate-bounce" style="animation-delay: 0.12s;"></span>
+                <span class="w-1.5 h-4 rounded-full bg-tuRed animate-bounce" style="animation-delay: 0.24s;"></span>
+                <span class="w-1.5 h-7 rounded-full bg-tuViolet animate-bounce" style="animation-delay: 0.36s;"></span>
+              </div>
+              <div class="text-xs">
+                <strong class="text-matteBlack block">Sensor de Subvocalização Mandibular</strong>
+                <span class="text-matteBlack/75">Capta microvibrações para sussurro, baixa voz e ruído intenso.</span>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-matteBlack/85">
+              <li>• <strong>Dual-Driver + Quad-Mic Beamforming:</strong> isolamento superior.</li>
+              <li>• <strong>NPU local:</strong> filtragem neural embarcada offline.</li>
+              <li>• <strong>Titânio IP67 + 12h de bateria:</strong> autonomia e identidade PRO.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-matteBlack/10 flex items-center justify-between text-xs font-mono">
+            <span id="proFitBadge" class="text-tuRed font-bold">DESTAQUE EM RUÍDO E SUSSURRO</span>
+            <button type="button" onclick="setAnatomyModel('pro'); scrollToSection('anatomia')" class="font-bold text-tuRed hover:underline cursor-pointer">VER HARDWARE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARQUITETURA EM LUA & PRIVACIDADE -->
+  <section id="lua-privacidade" class="py-14 lg:py-20 bg-white/35 border-t border-white/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex items-start gap-3">
+          <img src="/static/logo-tu.png" alt="" onerror="this.style.display='none';" class="w-10 h-10 rounded-xl object-contain bg-white/85 p-0.5 border border-tuViolet/20 mt-1 shrink-0" />
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-tuViolet/15 text-tuViolet">
+              PUC-Rio 1993 • Espionagem Zero
+            </span>
+            <h2 class="exp-headline text-3xl sm:text-5xl font-extrabold text-matteBlack mt-2">
+              Arquitetura em <span class="tu-highlight">Lua</span> &amp; Privacidade
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button id="tabLayersBtn" type="button" onclick="switchArchTab('layers')" class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer">CAMADAS + CÓDIGO</button>
+          <button id="tabWipeBtn" type="button" onclick="switchArchTab('wipe')" class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/90 text-matteBlack border border-matteBlack/15 hover:border-tuViolet cursor-pointer">SIMULAR DESCARTE RAM</button>
+          <button type="button" onclick="copyLuaSnippet()" class="px-4 py-2 rounded-xl font-mono text-xs font-bold bg-matteBlack text-white hover:bg-tuViolet transition-colors cursor-pointer">COPIAR LUA</button>
+        </div>
+      </div>
+
+      <div id="wipeSimulatorPanel" class="hidden glass-panel rounded-2xl p-4 sm:p-5 mb-6 border border-tuRed/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold text-tuRed">BUFFER EFÊMERO • SEM ENVIO CONTÍNUO À NUVEM</span>
+          <p id="wipeStatusText" class="text-sm text-matteBlack/85 mt-1">
+            Janela circular ativa em memória volátil. Clique em <strong>EXECUTAR LIMPEZA</strong> para descartar o áudio bruto.
+          </p>
+        </div>
+        <button type="button" onclick="runMemoryWipeSimulation()" class="px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-tuRed text-white hover:bg-tuRedHover cursor-pointer shrink-0">
+          EXECUTAR LIMPEZA
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="glass-panel rounded-2xl p-5 border border-white">
+            <span class="font-mono text-xs font-bold text-tuViolet">CAMADA 02 • LUA EMBARCADA</span>
+            <h3 class="font-display text-lg font-extrabold text-matteBlack mt-1">Regras, Dicionário &amp; Modo Clareza</h3>
+            <p class="text-sm text-matteBlack/75 mt-1.5">Orquestra o gatilho (-30s / +90s), cartões culturais e Modo Clareza com consumo leve.</p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 border border-white">
+            <span class="font-mono text-xs font-bold text-tuRed">CAMADA 01 • C/C++ DSP NATIVO</span>
+            <h3 class="font-display text-lg font-extrabold text-matteBlack mt-1">Áudio em Tempo Real &amp; Buffer Circular</h3>
+            <p class="text-sm text-matteBlack/75 mt-1.5">Sobrescreve continuamente a janela circular de 2 minutos na RAM sem envio contínuo à nuvem.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-3xl bg-matteBlack text-white p-5 sm:p-6 shadow-soft overflow-x-auto">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10 font-mono text-xs">
+            <span class="text-babyBlue">tu_ring_buffer.lua</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-tuRed/20 text-tuRed font-bold">ESPIONAGEM ZERO</span>
+          </div>
+          <pre id="luaCodeBlock" class="font-mono text-xs sm:text-sm leading-relaxed text-white/90"><code>-- TRANSLATOR UNIVERSE • Gatilho de 2 Minutos &amp; Modo Clareza
+local BUFFER_RETRO_SEC = 30
+local BUFFER_FUTURO_SEC = 90
+
+function acionar_gatilho_2min(estado_ring_buffer, modo_clareza)
+  local trecho = estado_ring_buffer:recortar(BUFFER_RETRO_SEC, BUFFER_FUTURO_SEC)
+  local conceito = dicionario_local:identificar_expressao(trecho)
+  local cartao = conceito:montar_cartao({ clareza = modo_clareza })
+  estado_ring_buffer:limpar_bruto()
+  return cartao
+end</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-matteBlack text-white py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-display font-extrabold text-base">
+          <span class="tu-highlight">T</span>RANSLATOR <span class="tu-highlight">U</span>NIVERSE
+        </div>
+        <p class="text-xs text-white/65 mt-1">
+          Condução óssea TWS, dicionário cultural com IA em Python, acessibilidade e privacidade em Lua.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 font-mono text-xs text-white/75">
+        <a href="#topo" class="hover:text-tuRed transition-colors">TOPO</a>
+        <span>•</span>
+        <a href="#dicionario" class="hover:text-tuRed transition-colors">DICIONÁRIO</a>
+        <span>•</span>
+        <a href="#anatomia" class="hover:text-tuRed transition-colors">HARDWARE</a>
+        <span>•</span>
+        <a href="#lua-privacidade" class="hover:text-tuRed transition-colors">LUA</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modais -->
+  <div id="conceptModal" class="hidden fixed inset-0 z-50 bg-matteBlack/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeConceptModal(event)">
+    <div id="conceptModalContent" class="glass-panel max-w-lg w-full rounded-3xl p-6 shadow-soft border border-white relative" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div id="deviceModal" class="hidden fixed inset-0 z-50 bg-matteBlack/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeDeviceModal(event)">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 shadow-soft border border-white" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3">
+        <span class="font-mono text-xs font-bold text-tuViolet">PAREAMENTO LOCAL • BLE + LUA</span>
+        <button type="button" onclick="closeDeviceModal()" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-matteBlack/10 hover:bg-matteBlack/20 cursor-pointer">FECHAR</button>
+      </div>
+      <h3 class="font-display text-xl font-extrabold text-matteBlack">Conectar ao <span class="tu-highlight">TU</span></h3>
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        <button type="button" onclick="pairDevice('STANDARD')" class="p-3.5 rounded-2xl bg-babyBlue hover:bg-babyBlueDeep font-mono text-xs font-bold text-matteBlack text-left cursor-pointer transition-colors">
+          TU STANDARD
+          <span class="block font-sans font-normal text-[11px] text-matteBlack/70 mt-1">Temporal + Noise Gate</span>
+        </button>
+        <button type="button" onclick="pairDevice('PRO')" class="p-3.5 rounded-2xl bg-tuRed/15 hover:bg-tuRed/25 border border-tuRed/30 font-mono text-xs font-bold text-matteBlack text-left cursor-pointer transition-colors">
+          TU PRO
+          <span class="block font-sans font-normal text-[11px] text-matteBlack/70 mt-1">Subvocalização + NPU</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let dictionaryItems = [];
+
+    const anatomyParts = [
+      { id: 'transducer', num: '01', name: 'Transdutor Ósseo', stdDesc: 'Transdutor temporal único que leva o som por microvibração mantendo o canal auditivo livre.', proDesc: 'Dual-Driver (osso temporal + músculo) com maior fidelidade e menor vazamento sonoro externo.', privacyNote: 'Som direcionado ao usuário sem abafar o ambiente ao redor.' },
+      { id: 'mic', num: '02', name: 'Microfone Direcional', stdDesc: 'Foca no interlocutor à frente reduzindo vozes distantes.', proDesc: 'Matriz Quad-Mic Beamforming para isolamento direcional mesmo em ambientes ruidosos.', privacyNote: 'Prioriza a conversa intencional em vez de captar conversas ao fundo.' },
+      { id: 'noisegate', num: '03', name: 'Filtro & Noise Gate', stdDesc: 'Corte básico de ruído contínuo para manter a fala limpa.', proDesc: 'Filtragem adaptativa apoiada por NPU local para cenários de alta pressão sonora.', privacyNote: 'Processado localmente antes de qualquer análise semântica.' },
+      { id: 'trigger', num: '04', name: 'Gatilho 2 Minutos', stdDesc: 'Aciona o recorte de 30s anteriores + 90s seguintes para gerar o Cartão de Conceito.', proDesc: 'Mesmo gatilho tátil com resposta háptica refinada para uso sem olhar para a tela.', privacyNote: 'Sem o acionamento físico, nenhum trecho é fixado.' },
+      { id: 'subvocal', num: '05', name: 'Subvocalização (PRO)', stdDesc: 'Exclusivo da linha PRO; no Standard a captação ocorre via microfone direcional.', proDesc: 'Lê microvibrações vocais/mandibulares para sussurros e fala discreta em locais silenciosos ou ruidosos.', privacyNote: 'Capta apenas a intenção de fala do próprio usuário no momento do uso.' },
+      { id: 'stem', num: '06', name: 'Haste Flexível TWS', stdDesc: 'Formato leve e separado (sem fio entre os lados) para uso diário confortável.', proDesc: 'Haste em titânio com proteção IP67 contra suor, chuva e poeira.', privacyNote: 'Estrutura física independente em cada lado.' },
+      { id: 'dsp-lua', num: '07', name: 'DSP + Runtime Lua', stdDesc: 'C/C++ no áudio + Lua na lógica de estados, dicionário e Modo Clareza.', proDesc: 'Mesma arquitetura leve em Lua integrada à NPU local para resposta ágil.', privacyNote: 'Execução local com descarte de áudio bruto na RAM.' },
+      { id: 'case', num: '08', name: 'Estojo Compacto', stdDesc: 'Recarga rápida e proteção do par TWS no dia a dia.', proDesc: 'Estojo reforçado com recarga rápida e identidade visual da linha PRO.', privacyNote: 'Ao guardar no estojo, o buffer ativo é encerrado.' }
+    ];
+
+    const envScenarios = {
+      cotidiano: {
+        text: '<strong>Dia a dia urbano:</strong> O Standard entrega leveza e discrição no cotidiano; o PRO soma Dual-Driver e Quad-Mic para maior precisão.',
+        stdScore: '91% CLAREZA',
+        proScore: '99% CLAREZA',
+        highlightSubvocal: false,
+        stdFit: 'INDICADO PARA DIA A DIA',
+        proFit: 'EXTRA EM CONVERSA EXIGENTE'
+      },
+      metro: {
+        text: '<strong>Ambiente ruidoso (85+ dB):</strong> O ruído pesa mais no Standard (72%), enquanto o PRO usa Quad-Mic Beamforming + NPU e Subvocalização (96%).',
+        stdScore: '72% CLAREZA',
+        proScore: '96% CLAREZA',
+        highlightSubvocal: true,
+        stdFit: 'USO BÁSICO EM RUÍDO',
+        proFit: 'MELHOR EM AMBIENTE RUIDOSO'
+      },
+      sussurro: {
+        text: '<strong>Sussurro / baixa voz:</strong> Falar baixo limita o Standard (64%), enquanto o Sensor de Subvocalização do PRO capta vibração mandibular (98%).',
+        stdScore: '64% CLAREZA',
+        proScore: '98% CLAREZA',
+        highlightSubvocal: true,
+        stdFit: 'CAPTAÇÃO ACÚSTICA PADRÃO',
+        proFit: 'MELHOR PARA SUSSURRO'
+      }
+    };
+
+    let globalClarity = false;
+    let activeCategory = 'all';
+    let onlyFavorites = false;
+    let favorites = new Set(['saudade']);
+    let selectedConceptId = 'saudade';
+    let currentSceneIndex = 0;
+    let anatomyModel = 'standard';
+    let selectedAnatomyId = 'transducer';
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'bg-matteBlack text-white text-xs font-mono px-4 py-3 rounded-2xl shadow-soft border border-tuViolet/40 pointer-events-auto';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    async function loadWordsFromBackend() {
+      try {
+        const res = await fetch('/api/words');
+        const data = await res.json();
+        dictionaryItems = Array.isArray(data.words) ? data.words : [];
+      } catch {
+        dictionaryItems = [
+          {
+            id: 'saudade',
+            term: 'Saudade',
+            category: 'intraduzivel',
+            region: 'Brasil • Lusofonia',
+            phonetic: '/sawˈda.dʒi/',
+            literal: 'Não possui palavra única equivalente na maioria dos idiomas.',
+            cultural: 'Mistura de afeto, memória e falta de alguém, de um lugar ou de um momento vivido.',
+            clarity: 'Significa sentir muita falta de alguém ou de algo bom que já passou.',
+            dialogue: '“Bateu uma saudade danada da resenha lá na praça.”',
+            equivalent: 'EN: Deep nostalgic longing • ES: Añoranza profunda',
+            sceneText: "“Quando olhei as fotos antigas, bateu aquela <span class='px-2 py-0.5 rounded-lg bg-tuRed text-white font-bold mx-0.5'>saudade</span> que não cabe numa palavra só.”",
+            sceneName: 'Cena: Reencontro após viagem'
+          }
+        ];
+      }
+      if (dictionaryItems.length > 0) {
+        selectedConceptId = dictionaryItems[0].id;
+        updateLiveSceneUI(dictionaryItems[0]);
+      }
+      renderSceneChips();
+      renderDictionaryCards();
+    }
+
+    function renderSceneChips() {
+      const box = document.getElementById('quickSceneChips');
+      box.innerHTML = `<span class="font-mono text-[11px] text-matteBlack/60 mr-1">CENAS:</span>` +
+        dictionaryItems.slice(0, 6).map((item) => `
+          <button type="button" onclick="selectSceneById('${item.id}')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold bg-babyBlue hover:bg-babyBlueDeep cursor-pointer">
+            ${item.term}
+          </button>
+        `).join('');
+    }
+
+    function toggleGlobalClarity() {
+      globalClarity = !globalClarity;
+      const btn = document.getElementById('globalClarityBtn');
+      const dot = document.getElementById('clarityDot');
+
+      if (globalClarity) {
+        btn.className = 'px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all flex items-center gap-1.5 cursor-pointer bg-tuViolet text-white border-tuViolet';
+        dot.className = 'w-2 h-2 rounded-full bg-mintLight';
+        showToast('Modo Clareza ativado.');
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all flex items-center gap-1.5 cursor-pointer bg-white/85 text-matteBlack border-matteBlack/15 hover:border-tuViolet';
+        dot.className = 'w-2 h-2 rounded-full bg-matteBlack/35';
+        showToast('Modo Clareza desativado.');
+      }
+
+      const currentItem = dictionaryItems.find((d) => d.id === selectedConceptId) || dictionaryItems[0];
+      if (currentItem) updateLiveSceneUI(currentItem);
+      renderDictionaryCards();
+    }
+
+    function updateLiveSceneUI(item) {
+      if (!item) return;
+      selectedConceptId = item.id;
+      document.getElementById('liveSceneIndicator').textContent = item.sceneName;
+      document.getElementById('liveTranscriptBox').innerHTML = item.sceneText;
+      document.getElementById('activeDetectedWord').textContent = item.term.toUpperCase();
+      document.getElementById('activeDetectedSummary').textContent = `— ${globalClarity ? item.clarity : item.cultural}`;
+    }
+
+    function selectSceneById(id) {
+      const idx = dictionaryItems.findIndex((d) => d.id === id);
+      if (idx !== -1) {
+        currentSceneIndex = idx;
+        updateLiveSceneUI(dictionaryItems[idx]);
+      }
+    }
+
+    function cycleLiveScene() {
+      if (!dictionaryItems.length) return;
+      currentSceneIndex = (currentSceneIndex + 1) % dictionaryItems.length;
+      updateLiveSceneUI(dictionaryItems[currentSceneIndex]);
+    }
+
+    function activateTwoMinuteTrigger() {
+      if (!dictionaryItems.length) return;
+      const statusLabel = document.getElementById('bufferStatusLabel');
+      const futureBar = document.getElementById('futureBufferBar');
+
+      statusLabel.textContent = 'CAPTURANDO (-30s / +90s)';
+      statusLabel.className = 'font-mono text-xs px-2.5 py-0.5 rounded-full bg-tuRed text-white font-semibold';
+      futureBar.style.width = '75%';
+
+      const item = dictionaryItems[currentSceneIndex] || dictionaryItems[0];
+      updateLiveSceneUI(item);
+
+      setTimeout(() => {
+        futureBar.style.width = '0%';
+        statusLabel.textContent = 'CARTÃO GERADO • RAM LIMPA';
+        statusLabel.className = 'font-mono text-xs px-2.5 py-0.5 rounded-full bg-tuViolet text-white font-semibold';
+        showToast(`Gatilho 2 min: Cartão "${item.term}" atualizado.`);
+      }, 1050);
+    }
+
+    function quickJumpAndTrigger() {
+      scrollToSection('dicionario');
+      setTimeout(activateTwoMinuteTrigger, 350);
+    }
+
+    async function testInstantExpression(event) {
+      event.preventDefault();
+      const termInput = document.getElementById('instantTermInput');
+      const regionInput = document.getElementById('instantRegionInput');
+      const catSelect = document.getElementById('instantCategorySelect');
+      const submitBtn = document.getElementById('addWordSubmitBtn');
+
+      const term = termInput.value.trim();
+      const region = regionInput.value.trim() || 'Brasil • Adicionada';
+      const category = catSelect.value;
+      if (!term) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'GERANDO...';
+
+      try {
+        const res = await fetch('/api/words', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ term, region, category })
+        });
+        const data = await res.json();
+        if (res.ok && data.word) {
+          dictionaryItems = data.words || [data.word, ...dictionaryItems];
+          currentSceneIndex = 0;
+          updateLiveSceneUI(data.word);
+          termInput.value = '';
+          regionInput.value = '';
+          renderSceneChips();
+          renderDictionaryCards();
+          showToast(`"${data.word.term}" adicionada em dicionario.json.`);
+        } else {
+          showToast(data.error || 'Erro ao adicionar palavra.');
+        }
+      } catch {
+        showToast('Rode "python app.py" para salvar em dicionario.json.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'GERAR COM IA';
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      onlyFavorites = false;
+      updateFavButtonStyle();
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-btn px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer'
+          : 'cat-btn px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer';
+      });
+      renderDictionaryCards();
+    }
+
+    function updateFavButtonStyle() {
+      const favBtn = document.getElementById('favFilterBtn');
+      if (!favBtn) return;
+      favBtn.className = onlyFavorites
+        ? 'px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-tuRed text-white border border-tuRed transition-all cursor-pointer'
+        : 'px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/85 border border-matteBlack/15 text-matteBlack hover:border-tuViolet transition-all cursor-pointer';
+    }
+
+    function filterByFavorites() {
+      onlyFavorites = !onlyFavorites;
+      updateFavButtonStyle();
+      renderDictionaryCards();
+    }
+
+    function resetDictionaryFilters() {
+      activeCategory = 'all';
+      onlyFavorites = false;
+      document.getElementById('dictionarySearch').value = '';
+      updateFavButtonStyle();
+      setCategoryFilter('all');
+    }
+
+    function toggleFavorite(id, event) {
+      event.stopPropagation();
+      if (favorites.has(id)) favorites.delete(id);
+      else favorites.add(id);
+      document.getElementById('savedCount').textContent = favorites.size;
+      renderDictionaryCards();
+    }
+
+    function renderDictionaryCards() {
+      const grid = document.getElementById('dictionaryGrid');
+      const query = document.getElementById('dictionarySearch').value.trim().toLowerCase();
+      document.getElementById('savedCount').textContent = favorites.size;
+
+      const filtered = dictionaryItems.filter((item) => {
+        const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchesFav = !onlyFavorites || favorites.has(item.id);
+        const matchesQuery =
+          !query ||
+          item.term.toLowerCase().includes(query) ||
+          item.region.toLowerCase().includes(query) ||
+          item.cultural.toLowerCase().includes(query) ||
+          item.clarity.toLowerCase().includes(query);
+        return matchesCat && matchesFav && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-matteBlack/70">Nenhuma expressão encontrada. Clique em <strong>LIMPAR FILTROS</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isFav = favorites.has(item.id);
+          const explanation = globalClarity
+            ? `<p class="text-sm text-matteBlack font-medium"><span class="font-mono text-xs font-bold text-tuViolet block mb-1">MODO CLAREZA</span>${item.clarity}</p>`
+            : `
+              <p class="text-xs text-matteBlack/65"><strong class="text-matteBlack">Literal:</strong> ${item.literal}</p>
+              <p class="text-sm text-matteBlack/85 mt-1.5"><strong class="text-tuViolet">Sentido cultural:</strong> ${item.cultural}</p>
+            `;
+
+          return `
+            <article onclick="openConceptModal('${item.id}')" class="glass-panel rounded-3xl p-5 border border-white hover:shadow-cardHover transition-all cursor-pointer flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-[11px] font-bold text-tuViolet">${item.region}</span>
+                    <h3 class="font-display text-2xl font-extrabold text-matteBlack mt-0.5">${item.term}</h3>
+                    <span class="font-mono text-xs text-matteBlack/55">${item.phonetic}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="toggleFavorite('${item.id}', event)"
+                    class="px-2.5 py-1 rounded-xl font-mono text-xs font-bold border cursor-pointer ${isFav ? 'bg-tuRed text-white border-tuRed' : 'bg-white/80 text-matteBlack/70 border-matteBlack/15'}"
+                  >
+                    ${isFav ? '★' : '☆'}
+                  </button>
+                </div>
+
+                <div class="mt-3 p-3 rounded-2xl bg-white/80 border border-white">
+                  ${explanation}
+                </div>
+
+                <p class="text-xs italic text-matteBlack/70 mt-3">${item.dialogue}</p>
+              </div>
+
+              <div class="pt-3 border-t border-matteBlack/10 flex items-center justify-between gap-2 text-[11px] font-mono text-matteBlack/70">
+                <span class="truncate">${item.equivalent}</span>
+                <span class="font-bold text-tuRed shrink-0">DETALHES →</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openConceptModal(id) {
+      const item = dictionaryItems.find((d) => d.id === id);
+      if (!item) return;
+      selectedConceptId = id;
+      const modal = document.getElementById('conceptModal');
+      const content = document.getElementById('conceptModalContent');
+
+      content.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-tuViolet/15 text-tuViolet">${item.region}</span>
+          <button type="button" onclick="closeConceptModal()" class="font-mono text-xs font-bold px-3 py-1 rounded-xl bg-matteBlack text-white cursor-pointer">FECHAR</button>
+        </div>
+        <h3 class="font-display text-3xl font-extrabold text-matteBlack">${item.term}</h3>
+        <p class="font-mono text-xs text-matteBlack/60 mb-4">${item.phonetic}</p>
+        <div class="space-y-3 text-sm">
+          <div class="p-3.5 rounded-2xl bg-babyBlue/70">
+            <strong class="font-mono text-xs text-matteBlack block">TRADUÇÃO LITERAL</strong>
+            <span>${item.literal}</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-mintLight/80">
+            <strong class="font-mono text-xs text-tuViolet block">SENTIDO CULTURAL</strong>
+            <span>${item.cultural}</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/85 border border-matteBlack/10">
+            <strong class="font-mono text-xs text-tuRed block">MODO CLAREZA (ACESSIBILIDADE)</strong>
+            <span>${item.clarity}</span>
+          </div>
+          <p class="italic text-matteBlack/80">${item.dialogue}</p>
+          <div class="font-mono text-xs text-matteBlack/70 pt-1">${item.equivalent}</div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function openSelectedConceptModal() {
+      openConceptModal(selectedConceptId);
+    }
+
+    function closeConceptModal(event) {
+      if (!event || event.target.id === 'conceptModal') {
+        document.getElementById('conceptModal').classList.add('hidden');
+      }
+    }
+
+    function setAnatomyModel(model) {
+      anatomyModel = model;
+      const stdBtn = document.getElementById('anatStandardBtn');
+      const proBtn = document.getElementById('anatProBtn');
+      const heroBadge = document.getElementById('heroBudModeBadge');
+
+      if (model === 'pro') {
+        proBtn.className = 'px-4 py-2 rounded-xl font-mono text-xs font-bold bg-tuRed text-white transition-all cursor-pointer';
+        stdBtn.className = 'px-4 py-2 rounded-xl font-mono text-xs font-bold text-matteBlack hover:text-tuViolet transition-all cursor-pointer';
+        heroBadge.textContent = 'MODO: PRO';
+      } else {
+        stdBtn.className = 'px-4 py-2 rounded-xl font-mono text-xs font-bold bg-matteBlack text-white transition-all cursor-pointer';
+        proBtn.className = 'px-4 py-2 rounded-xl font-mono text-xs font-bold text-matteBlack hover:text-tuViolet transition-all cursor-pointer';
+        heroBadge.textContent = 'MODO: STANDARD';
+      }
+      renderAnatomyButtons();
+      renderAnatomyDetail();
+    }
+
+    function selectAnatomyPart(id) {
+      selectedAnatomyId = id;
+      const posMap = {
+        transducer: 'top-[38%] left-[22%]',
+        mic: 'top-[48%] left-[32%]',
+        noisegate: 'top-[28%] left-[31%]',
+        trigger: 'top-[72%] left-[29%]',
+        subvocal: 'top-[55%] left-[16%]',
+        stem: 'top-[14%] left-[38%]',
+        'dsp-lua': 'top-[38%] left-[44%]',
+        case: 'top-[62%] left-[72%]'
+      };
+      document.querySelectorAll('.spot-btn').forEach((btn) => {
+        const isSel = btn.dataset.spot === id;
+        btn.className = `spot-btn absolute w-7 h-7 rounded-full font-mono text-xs font-bold text-white border-2 border-white shadow cursor-pointer ${
+          isSel ? 'bg-tuRed scale-110' : 'bg-matteBlack'
+        } ${posMap[btn.dataset.spot] || ''}`;
+      });
+      renderAnatomyButtons();
+      renderAnatomyDetail();
+    }
+
+    function renderAnatomyButtons() {
+      const list = document.getElementById('anatomyButtonsList');
+      list.innerHTML = anatomyParts.map((part) => {
+        const active = part.id === selectedAnatomyId;
+        return `
+          <button type="button" onclick="selectAnatomyPart('${part.id}')" class="text-left px-3 py-2 rounded-xl font-mono text-[11px] font-bold border transition-all cursor-pointer truncate ${
+            active ? 'bg-tuViolet text-white border-tuViolet' : 'bg-white/85 text-matteBlack border-matteBlack/10 hover:border-tuViolet'
+          }">
+            ${part.num} • ${part.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAnatomyDetail() {
+      const part = anatomyParts.find((p) => p.id === selectedAnatomyId) || anatomyParts[0];
+      const detail = document.getElementById('anatomyDetailCard');
+      const description = anatomyModel === 'pro' ? part.proDesc : part.stdDesc;
+
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-tuViolet/15 text-tuViolet">
+            COMPONENTE ${part.num} • ${anatomyModel.toUpperCase()}
+          </span>
+          <span class="font-mono text-xs text-matteBlack/60">TWS CONDUÇÃO ÓSSEA</span>
+        </div>
+        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-matteBlack">${part.name}</h3>
+        <p class="text-sm sm:text-base text-matteBlack/80 mt-3 leading-relaxed">${description}</p>
+        <div class="mt-5 p-4 rounded-2xl bg-white/85 border border-white">
+          <div class="font-mono text-xs font-bold text-tuRed mb-1">PRIVACIDADE &amp; EXPERIÊNCIA</div>
+          <p class="text-xs sm:text-sm text-matteBlack/80">${part.privacyNote}</p>
+        </div>
+      `;
+    }
+
+    function setEnvironmentScenario(envKey) {
+      const info = envScenarios[envKey];
+      if (!info) return;
+
+      document.querySelectorAll('.env-btn').forEach((btn) => {
+        const active = btn.dataset.env === envKey;
+        btn.className = active
+          ? 'env-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer'
+          : 'env-btn px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 hover:border-tuViolet cursor-pointer';
+      });
+
+      document.getElementById('envSimulationText').innerHTML = info.text;
+      document.getElementById('stdScoreBadge').textContent = info.stdScore;
+      document.getElementById('proScoreBadge').textContent = info.proScore;
+      document.getElementById('stdFitBadge').textContent = info.stdFit;
+      document.getElementById('proFitBadge').textContent = info.proFit;
+
+      const subBox = document.getElementById('subvocalHighlightBox');
+      if (info.highlightSubvocal) subBox.classList.add('ring-2', 'ring-tuRed');
+      else subBox.classList.remove('ring-2', 'ring-tuRed');
+    }
+
+    function setCompareView(mode) {
+      const grid = document.getElementById('compareCardsGrid');
+      const cardStd = document.getElementById('cardStandard');
+      const cardPro = document.getElementById('cardPro');
+
+      document.querySelectorAll('.cmp-view-btn').forEach((b) => {
+        b.className = 'cmp-view-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-white/85 text-matteBlack border border-matteBlack/10 cursor-pointer';
+      });
+
+      if (mode === 'standard') {
+        document.getElementById('viewStdBtn').className = 'cmp-view-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer';
+        grid.className = 'grid lg:grid-cols-1 gap-6 max-w-2xl mx-auto';
+        cardStd.classList.remove('hidden');
+        cardPro.classList.add('hidden');
+      } else if (mode === 'pro') {
+        document.getElementById('viewProBtn').className = 'cmp-view-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-tuRed text-white cursor-pointer';
+        grid.className = 'grid lg:grid-cols-1 gap-6 max-w-2xl mx-auto';
+        cardStd.classList.add('hidden');
+        cardPro.classList.remove('hidden');
+      } else {
+        document.getElementById('viewBothBtn').className = 'cmp-view-btn px-3 py-1.5 rounded-xl font-mono text-xs font-bold bg-matteBlack text-white cursor-pointer';
+        grid.className = 'grid lg:grid-cols-2 gap-6';
+        cardStd.classList.remove('hidden');
+        cardPro.classList.remove('hidden');
+      }
+    }
+
+    function switchArchTab(mode) {
+      const layersBtn = document.getElementById('tabLayersBtn');
+      const wipeBtn = document.getElementById('tabWipeBtn');
+      const wipePanel = document.getElementById('wipeSimulatorPanel');
+
+      if (mode === 'wipe') {
+        wipePanel.classList.remove('hidden');
+        wipeBtn.className = 'px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer';
+        layersBtn.className = 'px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/90 text-matteBlack border border-matteBlack/15 hover:border-tuViolet cursor-pointer';
+      } else {
+        wipePanel.classList.add('hidden');
+        layersBtn.className = 'px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-tuViolet text-white cursor-pointer';
+        wipeBtn.className = 'px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-white/90 text-matteBlack border border-matteBlack/15 hover:border-tuViolet cursor-pointer';
+      }
+    }
+
+    function runMemoryWipeSimulation() {
+      document.getElementById('wipeStatusText').innerHTML =
+        '<strong>Buffer zerado na RAM volátil:</strong> 0 bytes persistidos em disco e 0 pacotes enviados à nuvem.';
+      showToast('Espionagem Zero: áudio bruto descartado da RAM.');
+    }
+
+    function openDeviceModal() {
+      document.getElementById('deviceModal').classList.remove('hidden');
+    }
+
+    function closeDeviceModal(event) {
+      if (!event || event.target.id === 'deviceModal') {
+        document.getElementById('deviceModal').classList.add('hidden');
+      }
+    }
+
+    function pairDevice(modelName) {
+      setAnatomyModel(modelName.toLowerCase());
+      closeDeviceModal();
+      showToast(`Conectado ao TRANSLATOR UNIVERSE (${modelName}).`);
+    }
+
+    function copyLuaSnippet() {
+      const codeText = document.getElementById('luaCodeBlock').innerText;
+      navigator.clipboard.writeText(codeText).then(
+        () => showToast('Script Lua copiado.'),
+        () => showToast('Falha ao copiar automaticamente.')
+      );
+    }
+
+    selectAnatomyPart('transducer');
+    loadWordsFromBackend();
+  </script>
+</body>
+</html>
